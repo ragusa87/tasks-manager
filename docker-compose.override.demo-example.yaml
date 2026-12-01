@@ -22,8 +22,6 @@ services:
     profiles: ["disabled"]        # no inbound mail
   celery:
     profiles: ["disabled"]        # no background workers (avoids SQLite lock contention)
-  celery-beat:
-    profiles: ["disabled"]
 
   # Keep Redis internal to the compose network (cache + channels). Drop the
   # host port so it can't clash with another Redis on the host.

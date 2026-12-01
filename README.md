@@ -305,8 +305,7 @@ service and, versus a normal deployment:
 - runs the released image on **SQLite** in a dedicated `sqlite_data` volume at
   `/app/data/db.sqlite3` (override with `SQLITE_DB_PATH`), so no Postgres
   container is needed;
-- disables the `db`, `mail`, `celery` and `celery-beat` services (the demo needs
-  none of them);
+- disables the `db`, `mail` and `celery` services (the demo needs none of them);
 - keeps Redis internal (no host port) so it can't clash with another stack;
 - ships placeholder traefik router/service names and a `demo.example.com`
   hostname — **replace these with your own** before deploying.
