@@ -48,6 +48,10 @@ class Command(BaseCommand):
         # Print Django info to console when the worker initializes.
         worker_init.connect(self.on_worker_init)
 
+        # Single dev worker: no beat lock, else each autoreload leaves a stale
+        # RedBeat lock that blocks the restarted beat until it expires.
+        celery_app.conf.redbeat_lock_key = None
+
         # Start the Celery worker.
         # > run celery -A batch_processor --skip-checks worker -l info
         celery_app.worker_main(

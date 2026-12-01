@@ -15,6 +15,8 @@ app = Celery("tasks-proto")
 
 # Use Django settings for configuration
 app.config_from_object("django.conf:settings", namespace="CELERY")
+# RedBeat only detects its un-namespaced key (it ignores CELERY_REDBEAT_REDIS_URL).
+app.conf.redbeat_redis_url = settings.CELERY_REDBEAT_REDIS_URL
 
 # Auto-discover tasks from all installed Django apps
 app.autodiscover_tasks()
