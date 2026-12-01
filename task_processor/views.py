@@ -32,7 +32,6 @@ from django.views.generic import (
     UpdateView,
     View,
 )
-from factory.django import get_model
 
 from core.auth.jwt import decode_jwt_claims, logout_url_from_claims
 from core.auth.remote_user_backend import AuthcrunchRemoteUserMiddleware
@@ -572,9 +571,6 @@ class StatsView(View):
     """
 
     def get(self, request):
-        # Get the Item model
-        Item = get_model("task_processor", "Item")
-
         # Get current user's items
         user_items = Item.objects.for_user(request.user)
 
@@ -661,7 +657,6 @@ class ItemTransitionView(HtmxModalActionMixin, FormView):
         self.transition_slug = kwargs.get("transition_slug")
 
         # Get item and validate ownership
-        Item = get_model("task_processor", "Item")
         self.item = get_object_or_404(Item, id=self.item_id, user=request.user)
 
         # Get transition and validate availability
