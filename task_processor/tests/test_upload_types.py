@@ -5,6 +5,7 @@ from django.conf import settings
 from core.upload_types import (
     accept_attribute,
     describe_types,
+    detect_mime,
     recording_enabled,
     type_categories,
 )
@@ -90,3 +91,11 @@ class TestAgainstRealSettings:
 
     def test_settings_enable_the_recorder(self):
         assert recording_enabled(settings.ALLOWED_TYPES) is True
+
+
+class TestDetectMime:
+    def test_sniffs_bytes_not_name(self):
+        assert detect_mime(b"%PDF-1.4\n%\xe2\xe3\xcf\xd3\n") == "application/pdf"
+
+    def test_only_reads_the_header(self):
+        assert detect_mime(b"#!/bin/sh\n" + b"x" * 10_000) == "text/x-shellscript"

@@ -79,3 +79,14 @@ def recording_enabled(allowed_types: list[str]) -> bool:
     would be rejected; the template hides the recorder otherwise.
     """
     return "audio/x-wav" in allowed_types
+
+
+def detect_mime(data: bytes) -> str:
+    """MIME type sniffed from the leading bytes, never the declared type.
+
+    python-magic is imported lazily: ``import magic`` eagerly loads two libmagic
+    databases, only worth paying in processes that actually sniff files.
+    """
+    import magic
+
+    return magic.from_buffer(data[:2048], mime=True)

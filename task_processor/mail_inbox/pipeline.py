@@ -19,11 +19,11 @@ from email import message_from_bytes, policy
 from email.utils import parseaddr
 from html.parser import HTMLParser
 
-import magic
 from django.conf import settings
 from django.core.files.base import ContentFile
 from django.db import close_old_connections, transaction
 
+from core.upload_types import detect_mime
 from task_processor.models import Document, EmailInbox, Item
 from task_processor.models.email_inbox import EMAIL_INBOX_PERMISSION
 
@@ -186,7 +186,7 @@ def extract_attachments(message):
             )
             continue
         # Sniff the real type from the bytes, never trust the declared one.
-        detected_type = magic.from_buffer(data[:2048], mime=True)
+        detected_type = detect_mime(data)
         if detected_type not in allowed_types:
             notes.append(f"{name}: skipped, file type {detected_type} not allowed")
             continue

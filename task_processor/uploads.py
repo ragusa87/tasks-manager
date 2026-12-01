@@ -6,11 +6,10 @@ two surfaces. ``settings.ALLOWED_TYPES`` and ``settings.MAX_FILE_SIZE`` are
 the policy.
 """
 
-import magic
 from django.conf import settings
 from django.db import IntegrityError, transaction
 
-from core.upload_types import describe_types
+from core.upload_types import describe_types, detect_mime
 from task_processor.models import Document
 from task_processor.models.document import compute_content_hash
 
@@ -35,7 +34,7 @@ def attach_document(item, user, file, batch_hashes=None) -> Document:
         )
 
     # Validate file type using magic bytes, not the browser-supplied Content-Type.
-    detected_type = magic.from_buffer(file.read(2048), mime=True)
+    detected_type = detect_mime(file.read(2048))
     file.seek(0)
     if allowed_types and detected_type not in allowed_types:
         raise DocumentValidationError(
