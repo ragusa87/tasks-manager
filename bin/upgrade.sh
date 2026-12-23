@@ -47,6 +47,7 @@ if [ "$FORCE" = true ]; then
     fi
     echo "Running docker compose up..."
     docker compose pull
+    ./bin/migrate-postgres.sh
     docker compose up -d --build --remove-orphans
 else
     echo "Already up to date, nothing to do (use --force to redeploy)."
