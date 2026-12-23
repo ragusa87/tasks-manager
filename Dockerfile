@@ -64,7 +64,7 @@ RUN groupadd -g ${GROUP_ID} appuser && \
 WORKDIR /app
 
 # Create necessary directories with correct permissions
-RUN mkdir -p /app/logs /app/media /app/staticfiles /app/static /opt/python && \
+RUN mkdir -p /app/logs /app/media /app/data /app/staticfiles /app/static /opt/python && \
     chown -R appuser:appuser /app /opt/python
 
 # Switch to non-root user
