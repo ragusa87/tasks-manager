@@ -55,13 +55,13 @@ x-django-service: &django-service
 
 services:
   db:
-    image: postgres:15
+    image: postgres:18
     environment:
       POSTGRES_DB: tasks_processing
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: ${DB_PASSWORD}
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres18_data:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 10s
@@ -105,7 +105,7 @@ services:
       timeout: 5s
       retries: 3
 volumes:
-  postgres_data:
+  postgres18_data:
   redis_data:
   media_data:
   static_data:

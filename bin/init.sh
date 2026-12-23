@@ -72,12 +72,12 @@ if [ -f "docker-compose.override.yaml" ]; then
         fi
         echo -e "${YELLOW}Stopping containers and removing database volume...${NC}"
         docker compose down db || echo "Error removing DB volume.."
-        docker volume rm tasks-manager_postgres_data 2>/dev/null || true
+        docker volume rm tasks-manager_postgres18_data 2>/dev/null || true
     else
         echo -e "${YELLOW}Force flag detected. Overwriting existing docker-compose.override.yaml...${NC}"
         echo -e "${YELLOW}Stopping containers and removing database volume...${NC}"
         docker compose down
-        docker volume rm tasks-manager_postgres_data 2>/dev/null || true
+        docker volume rm tasks-manager_postgres18_data 2>/dev/null || true
     fi
     echo -e "${YELLOW}Creating backup as docker-compose.override.yaml.backup${NC}"
     cp -f docker-compose.override.yaml docker-compose.override.yaml.backup
